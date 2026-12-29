@@ -1,0 +1,99 @@
+---
+title: "CMS Abundance"
+dateISO: "2026-07-19"
+readingTime: "6 min"
+description: "Es gibt viele {Payload CMS} — welche Funktionen ich von einem CMS erwarte und warum ich mich dafür entschieden habe."
+tag: "Technologie"
+transition: "cms-abundance"
+---
+
+There are many content management systems out there. In this post, I explain what features I want in a
+CMS and why I use Payload CMS rather than other options.
+
+## What makes a CMS headless or coupled?
+
+To start off, most CMS systems can be forced to be headless as long as they expose some kind of API.
+So you can host Wordpress as a headless CMS and build a separate frontend for it.
+
+But does it make sense to do that? Not really, as you're carrying a lot of bloat with you.
+For compatibility reasons or as a transitional solution, it might make sense. However, if you are
+starting off with minimal constraints, it is better to pick something that does not come with a
+front-end or front-end builder.
+
+So a proper headless solution comes with a content/admin dashboard and an API, with which
+you can access the content and not much else.
+
+## Why go headless?
+
+It definitely depends on the use case. The more enterprise-level you go, the more sense it
+makes to use a headless system. While the advantages, such as flexibility, are present at any level, the
+disadvantages become less relevant the more developer resources you have available. If you have a design
+and web development team creating your blog or website, let them use a standard web framework instead of
+having to write a CMS template.
+
+One should not, however, exaggerate the complexity of headless systems. There are many
+templates and ready-to-use examples available. Complexity only becomes an issue if you want to go beyond
+simple systems such as blogs and e-commerce sites. That said, having the option to do so is what makes a
+headless CMS great. You will also face challenges if you want to go beyond simple systems with a
+monolithic CMS, and it might not even be possible (except if you are using WP, where there is a plugin
+for everything).
+
+So, if you need a 'set it and forget it' blog or e-commerce solution, go for a monolithic
+CMS. However, if you have the resources and aren't doing anything fancy but want more control over the
+frontend, go for headless.
+
+Ghost strikes a good balance. Its architecture is headless, but it comes with a default
+frontend that connects directly to the provided API. It even has some great templates. However, you can
+interchange the front end with your own solution at any time. If you're not completely sure about
+headless architecture, Ghost is probably the best solution. The main drawback is that you are limited to
+blog content.
+
+For content that isn't blog posts or e-commerce, I'd strongly recommend going headless. Not
+every headless system will work though — it needs to have schema/type flexibility.
+
+## I want a headless system that is truly flexible. What are my options?
+
+My first two important conditions are: It needs to be self-hostable and have active updates.
+The web can be a scary place!
+
+A *truly flexible* solution must go beyond simple adaptations to existing types; it must also support custom types.
+
+<aside>
+  <h3>Pflichtanforderungen</h3>
+  <ul>
+    <li>You can create your own types.</li>
+    <li>Types can reference each other.</li>
+    <li>There is an abstract block type that can be nested.</li>
+  </ul>
+</aside>
+
+With these conditions one could just take a backend solution like Pocketbase and would be
+happy. But we want some quality-of-life improvements. Writing blogs in Pocketbase is not that nice.
+
+<aside>
+  <h3>Nice-to-haves</h3>
+  <ul>
+    <li>Admin dashboard with good UX</li>
+    <li>Customizable authentication and RBAC</li>
+    <li>Support for internationalization</li>
+    <li>Easy-to-use SDKs for popular frameworks</li>
+    <li>Live Preview</li>
+    <li>Search API</li>
+    <li>Clustering</li>
+    <li>Inbuilt editorial process (Draft → Publish)</li>
+    <li>Workflows / Backend processes</li>
+  </ul>
+</aside>
+
+With that, some self-hosted options are:
+
+<section aria-label="Self-hosted CMS options">
+  <ul>
+    <li>Payload</li>
+    <li>Strapi</li>
+    <li>Directus</li>
+    <li>Cockpit</li>
+  </ul>
+</section>
+
+Some hosted options are Sanity, Craft, Storyblok, and Hygraph.

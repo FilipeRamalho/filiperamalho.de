@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+
+@font-face {
+    font-family: "Tanker";
+    src: url("https://cdn.fontshare.com/wf/ATKS7EHYU4PKFTXRA4UFAHPY7XS75QMY/OYTCFLQCR7FVKK7FIO7TCJPY4YG22I3S/GKSURDSYOFIC3Y6F5SMWSENDSAB2YMKC.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+    --color-primary: var(--theme-primary);
+    --color-paper: var(--theme-paper);
+    --color-ink: var(--theme-ink);
+    --color-ink-quiet: var(--theme-ink-quiet);
+    --color-liberal: var(--theme-base-liberal);
+
+    --radius-large: 2rem;
+
+    --font-display: "Tanker", sans-serif;
+    --font-sans:  "DM Sans Variable", sans-serif;
+    --font-mono:  "DM Mono", monospace;
+}
+
+:root {
+    --theme-base-primary: oklch(0.444 0.111 244.532);
+    --theme-base-paper: oklch(1 0 0);
+    --theme-base-ink: oklch(0.3 0 0);
+    --theme-base-ink-quiet: oklch(0.5 0 0);
+    --theme-base-liberal: oklch(0.899 0.186 97.857);
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --theme-primary: var(--theme-base-primary);
+    --theme-paper: var(--theme-base-paper);
+    --theme-ink: var(--theme-base-ink);
+    --theme-ink-quiet: var(--theme-base-ink-quiet);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --theme-primary: var(--theme-base-liberal);
+    --theme-ink: var(--theme-base-paper);
+    --theme-paper: var(--theme-base-primary);
+    --theme-ink-quiet: color-mix(in srgb, var(--theme-base-paper) 92%, transparent);
+}
+
+/* Keep the CI palette, but soften the sustained reading surface. */
+[data-theme="dark"] body:has(.reading-layout) {
+    --theme-paper: color-mix(in oklch, var(--theme-base-primary) 88%, black);
+    --theme-ink: color-mix(in oklch, var(--theme-base-paper) 94%, var(--theme-base-primary));
+    background: var(--theme-paper);
+    color: var(--theme-ink);
+}
+
+/* Opacity utilities need stronger colors on the dark blue surface. */
+[data-theme="dark"] .text-ink\/30,
+[data-theme="dark"] .text-ink\/45,
+[data-theme="dark"] .text-ink\/50,
+[data-theme="dark"] .text-ink\/60 {
+    color: var(--theme-ink-quiet);
+}
+
+[data-theme="dark"] .text-ink\/70,
+[data-theme="dark"] .text-ink\/75,
+[data-theme="dark"] .text-ink\/80 {
+    color: var(--theme-ink);
+}
+
+body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: "DM Sans Variable", sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+* {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+
+/* Chrome, Safari and Opera: keep scrolling without reserving scrollbar width. */
+*::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    touch-action: manipulation;
+}
+
+#spectre-corner .spectre-tile {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 220ms ease-out;
+}
+
+#spectre-corner .spectre-tile:hover {
+    transform: scale(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #spectre-corner .spectre-tile {
+        transition: none;
+    }
+}
+
+::selection {
+    background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+
+/* Keep the accepted motion version visible before native enhancement loads. */
+[data-version-toggle] {
+    display: none;
+}
+
+[data-version-toggle]:has(+ [data-motion-article] [data-version] ~ [data-version]) {
+    display: flex;
+}
+
+[data-motion-article][data-active-version="angenommen"]:has([data-version] ~ [data-version]) [data-version]:not([data-version="angenommen"]),
+[data-motion-article][data-active-version="urspruenglich"]:has([data-version] ~ [data-version]) [data-version]:not([data-version="urspruenglich"]) {
+    display: none;
+}

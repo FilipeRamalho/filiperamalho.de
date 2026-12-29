@@ -2,6 +2,14 @@ services:
   homepage:
     build: .
     ports:
-      - "80:80"
-    
+      - "0.0.0.0:4000:4321"
+    restart: always
+    volumes:
+      - like-data:/data
+    environment:
+      - ALLOWED_ORIGIN=http://localhost
+
+
+volumes:
+  like-data:
 

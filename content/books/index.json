@@ -1,0 +1,42 @@
+[
+  {
+    "id": "magnifica-humanitas",
+    "title": "Magnifica Humanitas",
+    "cover": "./magnificahumanitas.jpg"
+  },
+  {
+    "id": "welche-farbe-hat-berlin",
+    "title": "Welche Farbe hat Berlin?",
+    "cover": "./welchefarbehatberlin.jpg"
+  },
+  {
+    "id": "das-ziel-war-europa",
+    "title": "Das Ziel war Europa",
+    "cover": "./daszielwareuropa.jpg"
+  },
+  {
+    "id": "on-leadership",
+    "title": "On Leadership — Tony Blair",
+    "cover": "./onleadership.jpg"
+  },
+  {
+    "id": "rechtspopulismus-und-der-demokratische-verfassungsstaat",
+    "title": "Rechtspopulismus und der demokratische Verfassungsstaat",
+    "cover": "./rechtspopulismusundderdemokratischeverfassungsstaat.jpg"
+  },
+  {
+    "id": "what-happened-to-liberal-democracy",
+    "title": "What Happened to Liberal Democracy",
+    "cover": "./whathappenedtoliberaldemocracy.jpg"
+  },
+  {
+    "id": "write-useful-books",
+    "title": "Write Useful Books",
+    "cover": "./writeusefulbooks.jpg"
+  },
+  {
+    "id": "the-visual-display-of-quantitative-information",
+    "title": "The Visual Display of Quantitative Information",
+    "cover": "./thevisualdisplayofquantitativeinformation.jpg"
+  }
+]

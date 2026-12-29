@@ -1,0 +1,74 @@
+---
+title: "The ML Data Stack"
+dateISO: "2025-10-22"
+readingTime: "8 min"
+description: "{DuckDB, Marimo, Scikit-Learn} — ein praktischer Überblick über die Tools, die ich für Machine-Learning-Projekte verwende."
+tag: "Machine Learning"
+transition: null
+---
+
+Every ML project needs three things: a way to query data, a way to explore it, and a way to train models.
+Here is the stack I've settled on after trying many alternatives.
+
+## Why the stack matters
+
+Tooling friction is underrated as a problem. If loading data is slow, you'll load it less.
+If your notebook restarts constantly, you'll experiment less. The right stack gets out of your way
+and lets you focus on the actual problem.
+
+## DuckDB — data layer
+
+DuckDB is an in-process analytical database. It runs entirely inside your Python process,
+requires no server, and can query Parquet, CSV, and JSON files directly with full SQL.
+
+For most ML projects the dataset fits on a single machine. DuckDB handles hundreds of millions
+of rows comfortably and is significantly faster than Pandas for aggregations and joins.
+
+<aside>
+  <h3>Why DuckDB over Pandas</h3>
+  <ul>
+    <li>Lazy evaluation — only reads what the query needs.</li>
+    <li>Native Parquet support — no loading into memory first.</li>
+    <li>Full SQL — window functions, CTEs, lateral joins.</li>
+    <li>Zero setup — pip install duckdb and you're done.</li>
+  </ul>
+</aside>
+
+## Marimo — notebook layer
+
+Marimo is a reactive Python notebook. Unlike Jupyter, cells re-run automatically when their
+dependencies change — similar to how a spreadsheet works. This eliminates the classic Jupyter
+problem of hidden state from out-of-order cell execution.
+
+It also exports notebooks as standalone Python scripts, which means your exploration work
+is directly runnable in CI or production without any conversion step.
+
+## Scikit-Learn — model layer
+
+Scikit-Learn remains the most practical choice for the majority of structured data problems.
+Its `Pipeline` abstraction cleanly separates preprocessing from modelling, and the consistent
+`fit` / `transform` / `predict` API makes swapping estimators trivial.
+
+<aside>
+  <h3>When to reach beyond Scikit-Learn</h3>
+  <ul>
+    <li>Unstructured data (text, images) → PyTorch or HuggingFace.</li>
+    <li>Very large datasets that don't fit in memory → consider XGBoost with DMatrix.</li>
+    <li>Online learning → River.</li>
+  </ul>
+</aside>
+
+## Putting it together
+
+A typical workflow looks like this: query and clean data with DuckDB inside Marimo,
+export a processed DataFrame, and feed it into a Scikit-Learn pipeline. The entire flow
+from raw file to trained model is reproducible, readable, and runs in a single Python environment
+with no infrastructure overhead.
+
+<section aria-label="Machine learning stack">
+  <ul>
+    <li>DuckDB</li>
+    <li>Marimo</li>
+    <li>Scikit-Learn</li>
+  </ul>
+</section>

@@ -1,0 +1,39 @@
+[tasks.build]
+description = "Build the frontend and backend"
+depends = ["build:backend", "build:frontend"]
+
+[tasks."build:backend"]
+description = "Build the Rust backend for release"
+dir = "backend"
+run = "cargo build --release"
+
+[tasks."build:frontend"]
+description = "Build the minista frontend for production"
+dir = "frontend"
+run = "bun install --frozen-lockfile && bun --bun minista build"
+
+[tasks."build:vision"]
+description = "Build the independent Vision webapp into vision/dist"
+dir = "vision"
+run = "bun install --frozen-lockfile && bun run build"
+
+[tasks.dev]
+description = "Start the Rust backend and both web apps"
+alias = "default"
+depends = ["dev:backend", "dev:frontend", "dev:vision"]
+
+[tasks."dev:backend"]
+description = "Start the Rust backend on port 3001"
+dir = "backend"
+env = { DB_PATH = "../.data/likes.json", REQUESTS_PATH = "../.data/requests.json", ALLOWED_ORIGIN = "*", FRONTEND_DIST = "../frontend/dist" }
+run = '''mkdir -p ../.data && export PORT={{ get_env(name="DEV_API_PORT", default="3001") }} && cargo build --quiet && exec target/debug/backend'''
+
+[tasks."dev:frontend"]
+description = "Start only the minista frontend on port 5173"
+dir = "frontend"
+run = '''bun install && DEV_API_PORT={{ get_env(name="DEV_API_PORT", default="3001") }} bun --bun minista --host --port {{ get_env(name="DEV_FRONTEND_PORT", default="5173") }} --strictPort'''
+
+[tasks."dev:vision"]
+description = "Start the independent Vision SPA on port 5174"
+dir = "vision"
+run = '''bun install && DEV_API_PORT={{ get_env(name="DEV_API_PORT", default="3001") }} VITE_SITE_ORIGIN="http://127.0.0.1:{{ get_env(name="DEV_FRONTEND_PORT", default="5173") }}" bun --bun vite --host --port {{ get_env(name="DEV_VISION_PORT", default="5174") }} --strictPort'''
